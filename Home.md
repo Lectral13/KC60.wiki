@@ -71,11 +71,14 @@ Compatible with most 60% base plates, including Pok3r cases.
 Built with ATmega32u microcontroller
 9 layers including base layer, 8 programmable layers
 6 key roll over (6KRO)
+NKRO after pressing both shift keys and "n"
 Supports media controls
 LEDs can dim, but are not individually addressable
 Caps Lock LED is dedicated and reflects caps lock status
 Original shipping date August 12, 2015
 First 90 shipment week of September 7, 2015
+Second 200 shipment week of September 23, 2015
+Third (rest) shipment week of September 28, 2015
 Micro USB connector, comes with ~6' (2m) cable
 Button on bottom is for keyboard reset/flashing
 User notes from Massdrop Discussion
