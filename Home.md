@@ -1,5 +1,3 @@
-This is the list of information compiled by scotjl off the Massdrop listed below.
-
 Original product drop - 
 https://www.massdrop.com/buy/kc60-mechanical-keyboard 
 Configurator web page - http://123.57.250.164:9128/
@@ -71,14 +69,11 @@ Compatible with most 60% base plates, including Pok3r cases.
 Built with ATmega32u microcontroller
 9 layers including base layer, 8 programmable layers
 6 key roll over (6KRO)
-NKRO after pressing both shift keys and "n"
 Supports media controls
 LEDs can dim, but are not individually addressable
 Caps Lock LED is dedicated and reflects caps lock status
 Original shipping date August 12, 2015
 First 90 shipment week of September 7, 2015
-Second 200 shipment week of September 23, 2015
-Third (rest) shipment week of September 28, 2015
 Micro USB connector, comes with ~6' (2m) cable
 Button on bottom is for keyboard reset/flashing
 User notes from Massdrop Discussion
@@ -89,11 +84,7 @@ Decided to just run it through Google translate: 空操作 - No operation 瞬时
 
 Anyone who is having problems flashing and is getting the "did you remember to press the reset button?" message: it's simply a matter of holding the button down for a very long time. It takes about a full minute of holding the reset button before the chip restarts. Just keep holding even after the error message comes up, and eventually it will flash! Good luck and have fun!
 
-**There are two different drivers to install in the next two paragraphs, the second paragraph works for Win 10 and been reported by other people to work for them as well.**
-
-I start holding it before the "did you forget..." prompt, and continue holding it for a bit after. If it still doesn't work, you may need to install some drivers. Go into the "tkg-toolkit-master\windows\tool" folder, and run zadig_2.1.2.exe. Once it comes up, hold down the reset button until the chip restarts. This could take up to a minute, and you'll know it happens, because the leds suddenly dim. At this point "ATm32U4DFU" will suddenly appear in the drop down box. When that happens, click "install WCID driver" **(some people have found that the next paragraph works by just installing the driver instead of choosing WCID driver)** and it will install the USB driver for the atmel chip. After that, restart your computer just to be safe, then attempt to flash the firmware. (drag drop the .hex file onto reflash.bat, hit 'y'es, then immediately hold down the reset button until you see the firmware install script running, which could take up to 60 seconds)
-
-**I have found that the below paragraph works on Win 10 and not the paragraph above.**
+I start holding it before the "did you forget..." prompt, and continue holding it for a bit after. If it still doesn't work, you may need to install some drivers. Go into the "tkg-toolkit-master\windows\tool" folder, and run zadig_2.1.2.exe. Once it comes up, hold down the reset button until the chip restarts. This could take up to a minute, and you'll know it happens, because the leds suddenly dim. At this point "ATm32U4DFU" will suddenly appear in the drop down box. When that happens, click "install WCID driver" and it will install the USB driver for the atmel chip. After that, restart your computer just to be safe, then attempt to flash the firmware. (drag drop the .hex file onto reflash.bat, hit 'y'es, then immediately hold down the reset button until you see the firmware install script running, which could take up to 60 seconds)
 
 This worked for me. Opened zadig, held down the reset button for what felt like a very long time (I was starting to doubt) and then it recognized the board and I clicked "Install driver". I restarted my computer and the board did not work initially (don't panic) but I made it to dropping the hex file onto and it loaded the firmware right after I entered [y]es, so my guess why the board wasn't working is because it was still in bootloader mode. Main takeaway is that you really do have to press and hold and hold and hold the reset button.
 
@@ -124,11 +115,35 @@ Tried and managed to flash a new layout. Some notes:
 In the web tool, after clicking the blue Save button, the URL in the address bar changes and now contains a representation of your layout. You can bookmark it and resume editing at a later time.
 At the "waiting for Bootloader" stage I found that I only had to press the button for about 5 seconds and release it, then the flashing started.
 If you flash under OSX, you can use homebrew to install jq, and modify setup.sh to point to it: JQ=/usr/local/bin/jq
+
+**Programming the KC60 on a Mac (from ceetee on MD)** 
+https://gist.github.com/ceetee/6241e8c3df8b72b4ac71
+
+Download and unzip the TKG-Toolkit from Github (click on download zip on the right).
+Download the Mac version of jq (it will be named jq-osx-x86_64 or something similar)
+rename the downloaded file to jq.
+Install dfu-programmer using homebrew brew install dfu-programmer.
+Go into the tkg-toolkit-master/linux/bin folder.
+Rename The existing jq file to jq.bak or something similar and drag in the new jq file you just downloaded.
+Exit the bin folder and return to the linux Folder.
+Open the file called reflash.sh in a text editor.
+Replace line 43 with: eval "$line".
+Place the .hex file from the online configurator into the linux folder. 10. Point your terminal to the linux folder
+update the file permissions: chmod +x reflash.sh setup.sh bin/jq
+Run the setup script:
+from the linux folder run ./setup.sh
+Select GHPad -> Default Firmware -> atmel_dfu Bootloader
+Run the reflash script:
+./reflash.sh kc60.hex (Note: Replace kc60.hex with the name of you hex file if it has a different name.)
+Press "y" when it asks you if you want to continue.
+When you see the message "Wating for Bootloader...", Flip over the keyboard and press the reset button.
+Congrats! If everything works out you should get a "Success!" message.
+
 Acknowledgements
 
 Information on this page was gathered from the many postings to Massdrop, Reddit, GIT, and other sources. Thanks go to all the original publishers including (but not limited to):
 
-AlexPeterkin, asphodel, Frostbyte, hjc1710, livingspeedbump, Makami, NanoGEEK, Nickajeglin, Regus, ruiwui, vppl
+AlexPeterkin, asphodel, Frostbyte, hjc1710, livingspeedbump, Makami, NanoGEEK, Nickajeglin, Regus, ruiwui, vppl, ceetee, A0.C
 
 
 If I forgot someone please accept my apologies and add yourself to the list, or send me a note.
