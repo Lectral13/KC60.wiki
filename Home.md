@@ -139,11 +139,41 @@ Press "y" when it asks you if you want to continue.
 When you see the message "Wating for Bootloader...", Flip over the keyboard and press the reset button.
 Congrats! If everything works out you should get a "Success!" message.
 
+**to reconfigure and flash for linux is very easy using the online web tool.**
+
+Just go on the website, and create the wanted layout. Save it to a file (default kc60.hex).
+
+On linux to manipulate atmega chip you need dfu programmer.
+
+On debian apt-get install dfu-programmer
+
+once installed you have to enter bootloader by pressing the button in the back.
+
+you are in bootloader mode when pressing key has no effect (less than 10 secondes).
+
+in dmesg you can see the new attached device : 
+[619117.821289] usb 1-1: USB disconnect, device number 28
+[619146.126043] usb 1-1: new full-speed USB device number 29 using xhci_hcd
+[619146.287470] usb 1-1: New USB device found, idVendor=03eb, idProduct=2ff4
+[619146.287480] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[619146.287485] usb 1-1: Product: ATm32U4DFU
+[619146.287488] usb 1-1: Manufacturer: ATMEL
+
+Then you need to erase the current firmware : 
+dfu-programmer atmega32u4 erase
+
+and flash the downloaded firmware : 
+netmonk ~ # dfu-programmer atmega32u4 flash /home/plonky/Images/kc60.hex 
+Validating...
+17322 bytes used (60.41%)
+
+All those manipulations have to be done in root !
+
 Acknowledgements
 
 Information on this page was gathered from the many postings to Massdrop, Reddit, GIT, and other sources. Thanks go to all the original publishers including (but not limited to):
 
-AlexPeterkin, asphodel, Frostbyte, hjc1710, livingspeedbump, Makami, NanoGEEK, Nickajeglin, Regus, ruiwui, vppl, ceetee, A0.C
+AlexPeterkin, asphodel, Frostbyte, hjc1710, livingspeedbump, Makami, NanoGEEK, Nickajeglin, Regus, ruiwui, vppl, ceetee, A0.C, netmonk
 
 
 If I forgot someone please accept my apologies and add yourself to the list, or send me a note.
