@@ -139,7 +139,8 @@ Press "y" when it asks you if you want to continue.
 When you see the message "Wating for Bootloader...", Flip over the keyboard and press the reset button.
 Congrats! If everything works out you should get a "Success!" message.
 
-**to reconfigure and flash for linux is very easy using the online web tool.**
+**Programming the KC60 on a Linux (from netmonk)**
+to reconfigure and flash for linux is very easy using the online web tool.
 
 Just go on the website, and create the wanted layout. Save it to a file (default kc60.hex).
 
