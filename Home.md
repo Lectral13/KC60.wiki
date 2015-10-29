@@ -68,7 +68,7 @@ Notes:
 Compatible with most 60% base plates, including Pok3r cases.
 Built with ATmega32u microcontroller
 9 layers including base layer, 8 programmable layers
-6 key roll over (6KRO)
+6 key roll over (6KRO) or NKRO with left shift+right shift+N
 Supports media controls
 LEDs can dim, but are not individually addressable
 Caps Lock LED is dedicated and reflects caps lock status
@@ -78,6 +78,8 @@ Micro USB connector, comes with ~6' (2m) cable
 Button on bottom is for keyboard reset/flashing
 User notes from Massdrop Discussion
 
+**RDMZ from MD notes that:**
+Switching layers on the default programing can be accomplished with "Left shift + right shift + 0, for first layer, 1 for second layer, 2 for third layer."
 The programming guide is linked below, but it doesn't mention anything about the Fn layer options. You can infer the functionality on a few entries in the drop down menu based on the options offered to the right, and the default layout: Layer 0 Fn (function #2 in drop down) should be enable Fn layer 1 while pressed down. Layer 1 Fn (function #3 in drop down) should be to enable Fn layer 2 once pressed (and released). Layer 2 Fn (function #4 in drop down) I'm not 100% sure about, but since 2 is selected I imagine it means removing Fn layer 2 and going back to the previous layer. The last entry is macro. The few entries with Ctrl/Shift/Alt/Win options shouldn't be hard to figure out by trial and error. The ones without options I'd be careful about.https://www.keychatter.com/2015/07/05/programming-the-kc60/
 
 Decided to just run it through Google translate: 空操作 - No operation 瞬时开启层 - Instantaneous open layer 开启层 - Open layer 关闭层 - Close Layer 开关层 - Switch layer 瞬时开启、 按键 - Momentary open , button 修饰键 - Modifier keys 组合键 - Key combination 单击修饰键 - Click modifier keys 开关修饰键 - Switch modifier keys 清除层状态 - Clear layer status 宏 - Macros
@@ -174,7 +176,7 @@ Acknowledgements
 
 Information on this page was gathered from the many postings to Massdrop, Reddit, GIT, and other sources. Thanks go to all the original publishers including (but not limited to):
 
-AlexPeterkin, asphodel, Frostbyte, hjc1710, livingspeedbump, Makami, NanoGEEK, Nickajeglin, Regus, ruiwui, vppl, ceetee, A0.C, netmonk
+AlexPeterkin, asphodel, Frostbyte, hjc1710, livingspeedbump, Makami, NanoGEEK, Nickajeglin, Regus, ruiwui, vppl, ceetee, A0.C, netmonk, RDMZ
 
 
 If I forgot someone please accept my apologies and add yourself to the list, or send me a note.
